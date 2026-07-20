@@ -57,7 +57,7 @@ public class UnitTests
         var result = Cryptography.GenerateHash(input, options, CancellationToken.None);
         Assert.AreEqual("a769ca28fa0c7242bcc9aa536f3b1fd7874c765b7b4789eaff65e474f4ce6e56", result.Hash);
     }
- 
+
     [TestMethod]
     public void Hashes_HMACSHA512()
     {

@@ -14,6 +14,7 @@ public class Result
     /// <summary>
     /// Error information when the operation fails and ThrowErrorOnFailure is false.
     /// </summary>
+    /// <example>null</example>
     public Error Error { get; internal set; }
 
     /// <summary>

@@ -16,5 +16,6 @@ public class Error
     /// <summary>
     /// The exception that caused the error.
     /// </summary>
+    /// <example>System.Exception</example>
     public Exception AdditionalInfo { get; internal set; }
 }
