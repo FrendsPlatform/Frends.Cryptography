@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -21,7 +22,7 @@ public static class Cryptography
 	/// <param name="options">Options parameters</param>
 	/// <param name="cancellationToken">Cancellation token</param>
 	/// <returns>Object { bool Success, Error Error, string Hash }</returns>
-	public static Result GenerateHash(Input input, [System.ComponentModel.PropertyTab] Options options, CancellationToken cancellationToken)
+	public static Result GenerateHash([PropertyTab] Input input, [PropertyTab] Options options, CancellationToken cancellationToken)
 	{
         try
         {
