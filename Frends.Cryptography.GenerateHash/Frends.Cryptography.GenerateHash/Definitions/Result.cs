@@ -14,7 +14,7 @@ public class Result
     /// <summary>
     /// Error information when the operation fails and ThrowErrorOnFailure is false.
     /// </summary>
-    /// <example>null</example>
+    /// <example>{ Message = "GenerateHash failed: input string cannot be null.", AdditionalInfo = "NullReferenceException" }</example>
     public Error Error { get; internal set; }
 
     /// <summary>

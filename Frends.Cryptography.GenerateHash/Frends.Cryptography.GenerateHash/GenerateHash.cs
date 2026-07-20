@@ -26,26 +26,38 @@ public static class Cryptography
     {
         try
         {
-            HashAlgorithm hash;
-            var result = new Result();
+            var inputBytes = Encoding.UTF8.GetBytes(input.InputString);
             byte[] bytes;
 
             if (input.HashFunction == Function.HMACSHA256 || input.HashFunction == Function.HMACSHA512)
             {
-                var p = KeyedHashAlgorithm.Create("System.Security.Cryptography." + input.HashFunction);
-                p.Key = Encoding.UTF8.GetBytes(input.HashKey);
-                hash = p;
+                var keyBytes = Encoding.UTF8.GetBytes(input.HashKey);
+                using KeyedHashAlgorithm hmac = input.HashFunction switch
+                {
+                    Function.HMACSHA256 => new HMACSHA256(keyBytes),
+                    Function.HMACSHA512 => new HMACSHA512(keyBytes),
+                    _ => throw new ArgumentException($"Unsupported HMAC function: {input.HashFunction}"),
+                };
+                bytes = hmac.ComputeHash(inputBytes);
             }
             else
-                hash = HashAlgorithm.Create("System.Security.Cryptography." + input.HashFunction);
-
-            bytes = hash.ComputeHash(Encoding.UTF8.GetBytes(input.InputString));
+            {
+                using HashAlgorithm hash = input.HashFunction switch
+                {
+                    Function.MD5 => MD5.Create(),
+                    Function.SHA1 => SHA1.Create(),
+                    Function.SHA256 => SHA256.Create(),
+                    Function.SHA384 => SHA384.Create(),
+                    Function.SHA512 => SHA512.Create(),
+                    _ => throw new ArgumentException($"Unsupported hash function: {input.HashFunction}"),
+                };
+                bytes = hash.ComputeHash(inputBytes);
+            }
 
             var sBuilder = new StringBuilder();
             bytes.ToList().ForEach(b => sBuilder.Append(b.ToString("x2")));
-            result.Hash = sBuilder.ToString();
-            result.Success = true;
-            return result;
+
+            return new Result { Success = true, Hash = sBuilder.ToString() };
         }
         catch (Exception ex)
         {

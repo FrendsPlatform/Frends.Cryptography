@@ -19,7 +19,7 @@ public class Options
     /// Custom error message to use when an error occurs.
     /// Leave empty to use the original exception message.
     /// </summary>
-    /// <example></example>
+    /// <example>GenerateHash encountered an error while hashing the input string.</example>
     [DefaultValue("")]
     public string ErrorMessageOnFailure { get; set; }
 }

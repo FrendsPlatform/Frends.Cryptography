@@ -16,6 +16,6 @@ public class Error
     /// <summary>
     /// The exception that caused the error.
     /// </summary>
-    /// <example>System.Exception</example>
+    /// <example>{ Message = "Object reference not set to an instance of an object.", InnerException = "NullReferenceException" }</example>
     public Exception AdditionalInfo { get; internal set; }
 }
