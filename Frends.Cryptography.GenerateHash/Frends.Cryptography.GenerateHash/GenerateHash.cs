@@ -2,22 +2,26 @@
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using Frends.Cryptography.GenerateHash.Definitions;
+using Frends.Cryptography.GenerateHash.Helpers;
 
 namespace Frends.Cryptography.GenerateHash;
 
 /// <summary>
 /// Cryptography operation task.
 /// </summary>
-public class Cryptography
+public static class Cryptography
 {
 	/// <summary>
 	/// Calculate hash from input using selected algorithm
 	/// [Documentation](https://tasks.frends.com/tasks/frends-tasks/Frends.Cryptography.GenerateHash)
 	/// </summary>
 	/// <param name="input">Input parameters</param>
-	/// <returns>Object { string Hash }</returns>
-	public static Result GenerateHash(Input input)
+	/// <param name="options">Options parameters</param>
+	/// <param name="cancellationToken">Cancellation token</param>
+	/// <returns>Object { bool Success, Error Error, string Hash }</returns>
+	public static Result GenerateHash(Input input, [System.ComponentModel.PropertyTab] Options options, CancellationToken cancellationToken)
 	{
         try
         {
@@ -39,11 +43,12 @@ public class Cryptography
 			var sBuilder = new StringBuilder();
 			bytes.ToList().ForEach(b => sBuilder.Append(b.ToString("x2")));
 			result.Hash = sBuilder.ToString();
+			result.Success = true;
 			return result;
         }
         catch (Exception ex)
         {
-            throw new Exception($"GenerateHash failed. {ex}");
+            return ex.Handle(options);
         }
 	}
 }
