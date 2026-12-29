@@ -1,13 +1,21 @@
-﻿namespace Frends.Cryptography.GenerateHash.Definitions;
+namespace Frends.Cryptography.GenerateHash.Definitions;
 
 /// <summary>
 /// Enum for choosing HashAlgorithm type.
 /// </summary>
 public enum Function
 {
-#pragma warning disable CS1591 // self explanatory
+    /// <summary>
+    /// Legacy: MD5 is considered weak. Kept only for compatibility.
+    /// </summary>
     MD5,
+
+    /// <summary>
+    /// Legacy: SHA1 is considered weak. Kept only for compatibility.
+    /// </summary>
     SHA1,
+
+#pragma warning disable CS1591 // self explanatory
     SHA256,
     SHA384,
     SHA512,

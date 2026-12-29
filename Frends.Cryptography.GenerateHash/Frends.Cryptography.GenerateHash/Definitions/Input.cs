@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace Frends.Cryptography.GenerateHash.Definitions;
@@ -10,10 +10,11 @@ public class Input
 {
     /// <summary>
     /// Generates input string to chosen HashAlgorithm type.
+    /// MD5 and SHA1 are legacy algorithms, kept only for compatibility.
     /// </summary>
-    /// <example>MD5</example>
-    [DefaultValue(Function.MD5)]
-    public Function HashFunction { get; set; }
+    /// <example>SHA256</example>
+    [DefaultValue(Function.SHA256)]
+    public Function HashFunction { get; set; } = Function.SHA256;
 
     /// <summary>
     /// Input string to be hashed.
