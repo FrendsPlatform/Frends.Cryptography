@@ -1,4 +1,4 @@
-﻿namespace Frends.Cryptography.GenerateHash.Definitions;
+namespace Frends.Cryptography.GenerateHash.Definitions;
 
 /// <summary>
 /// Return HashResult.
