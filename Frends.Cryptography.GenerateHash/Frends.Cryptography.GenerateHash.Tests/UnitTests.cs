@@ -1,5 +1,3 @@
-using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Frends.Cryptography.GenerateHash.Definitions;
 
 namespace Frends.Cryptography.GenerateHash.Tests;
@@ -9,6 +7,12 @@ public class UnitTests
 {
     Input? input;
     readonly Options options = new Options { ThrowErrorOnFailure = true };
+
+    [TestMethod]
+    public void DefaultHashFunction_IsSHA256()
+    {
+        Assert.AreEqual(Function.SHA256, new Input().HashFunction);
+    }
 
     [TestMethod]
     public void Hashes_SHA1()
@@ -95,17 +99,15 @@ public class UnitTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(Exception))]
     public void Error_ThrowsException_WhenThrowErrorOnFailureIsTrue()
     {
-        Cryptography.GenerateHash(null, options, default);
+        Assert.ThrowsExactly<Exception>(() => Cryptography.GenerateHash(null, options, default));
     }
 
     [TestMethod]
-    [ExpectedException(typeof(Exception))]
     public void Error_ThrowsExceptionWithCustomMessage_WhenErrorMessageOnFailureIsSet()
     {
         var throwOptions = new Options { ThrowErrorOnFailure = true, ErrorMessageOnFailure = "Custom error" };
-        Cryptography.GenerateHash(null, throwOptions, default);
+        Assert.ThrowsExactly<Exception>(() => Cryptography.GenerateHash(null, throwOptions, default));
     }
 }
